@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plumbers Northwest | Wigan & Surrounding Areas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ========== VARIABLES ========== */
+    :root {
+      --navy:    #0a1628;
+      --blue:    #1a3a6b;
+      --accent:  #e8a020;
+      --light:   #f4f6fa;
+      --white:   #ffffff;
+      --text:    #2c3e50;
+      --muted:   #6b7a90;
+      --radius:  8px;
+    }
+
+    /* ========== RESET ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Barlow', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ========== NAV ========== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      height: 58px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #aab8cc;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hide nav links on small screens */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 3.5rem 1.25rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(26, 58, 107, 0.6);
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(232, 160, 32, 0.08);
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--navy);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.4rem, 8vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #8fa4bf;
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(232,160,32,0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(232,160,32,0.45); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover { border-color: var(--white); }
+
+    /* ========== TRUST BAR ========== */
+    .trust-bar {
+      background: var(--accent);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .trust-item svg { flex-shrink: 0; }
+
+    /* ========== SECTION BASE ========== */
+    section { padding: 3.5rem 1.25rem; }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .section-intro {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+
+    /* ========== SERVICES ========== */
+    .services { background: var(--light); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.25rem 1.5rem;
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .service-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .service-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .service-price {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .price-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      font-style: italic;
+    }
+
+    /* ========== ABOUT ========== */
+    .about-inner {
+      max-width: 640px;
+    }
+    .about-inner p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .about-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ========== HOURS ========== */
+    .hours { background: var(--light); }
+    .hours-table {
+      width: 100%;
+      max-width: 420px;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid #dde3ed;
+    }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td {
+      padding: 0.6rem 0;
+      color: var(--text);
+    }
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .open-badge {
+      display: inline-block;
+      background: #1e7e34;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .hours-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .contact .section-label { color: var(--accent); }
+    .contact h2 { color: var(--white); }
+    .contact .section-intro { color: #8fa4bf; }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .contact-card-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .contact-card-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .contact-btns {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37,211,102,0.3);
+    }
+    .btn-whatsapp:hover { box-shadow: 0 6px 20px rgba(37,211,102,0.45); }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #060d1a;
+      color: #4a5a70;
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Plumbers<span>NW</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">⚡ Available 24/7 · Wigan & Surrounding Areas</div>
+      <h1>Your Local<br><span>Plumbing</span><br>Experts</h1>
+      <p class="hero-sub">From emergency call-outs to full bathroom installations — Plumbers Northwest has you covered, day or night.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Get a Quote</a>
+        <a href="https://wa.me/447713561421" class="btn btn-outline">💬 WhatsApp Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" stroke="#0a1628" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Gas Safe Registered
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" stroke="#0a1628" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      24/7 Emergency Cover
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="#0a1628" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      5.0 Star Rated
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" stroke="#0a1628" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Local &amp; Family Run
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-label">What We Do</div>
+    <h2>Our Services</h2>
+    <p class="section-intro">We cover all aspects of plumbing and heating — from a leaky tap to a full boiler installation.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🚿</div>
+        <h3>Bathroom Installation</h3>
+        <p>Full bathroom fits including wet rooms, showers, baths, and tiling. New build or full refurb.</p>
+        <span class="service-price">From £POA</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔥</div>
+        <h3>Boiler Install &amp; Repair</h3>
+        <p>New boiler installations, breakdowns, servicing, and annual gas safety inspections by Gas Safe engineers.</p>
+        <span class="service-price">From £POA</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🌡️</div>
+        <h3>Central Heating</h3>
+        <p>Full system installs, power flushing, designer radiators, and underfloor heating systems.</p>
+        <span class="service-price">From £POA</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🚨</div>
+        <h3>Emergency Repairs</h3>
+        <p>Burst pipes, leaks, blocked drains, toilet repairs — we're available 24 hours a day, 7 days a week.</p>
+        <span class="service-price">Call for pricing</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>General Plumbing</h3>
+        <p>Kitchen sinks, taps, outside taps, ball valves, pipe repairs, and all routine maintenance work.</p>
+        <span class="service-price">From £POA</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>Commercial &amp; Landlord</h3>
+        <p>Residential and commercial plumbing, landlord safety inspections, and gas safety certificates.</p>
+        <span class="service-price">From £POA</span>
+      </div>
+
+    </div>
+
+    <p class="price-note">* Prices are indicative and may vary depending on the job. Contact us for a free quote.</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-label">Who We Are</div>
+    <h2>Local Plumbers<br>You Can Trust</h2>
+    <div class="about-inner">
+      <p>Plumbers Northwest are a local, trusted plumbing and heating company serving Wigan and the surrounding areas. Whether it's a small repair or a full bathroom installation, we treat every job with the same care and professionalism.</p>
+      <p>We're Gas Safe registered, available around the clock for emergencies, and proud of our 5-star reputation built on honest work and fair pricing. No call-out centres, no fuss — just a reliable local team when you need us most.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">Emergency Cover</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">5.0★</span>
+          <span class="stat-label">Google Rating</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Local &amp; Independent</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section class="hours" id="hours">
+    <div class="section-label">When We Work</div>
+    <h2>Opening Hours</h2>
+    <table class="hours-table">
+      <tr><td>Monday</td><td>Open 24 Hours <span class="open-badge">Open</span></td></tr>
+      <tr><td>Tuesday</td><td>Open 24 Hours</td></tr>
+      <tr><td>Wednesday</td><td>Open 24 Hours</td></tr>
+      <tr><td>Thursday</td><td>Open 24 Hours</td></tr>
+      <tr><td>Friday</td><td>Open 24 Hours</td></tr>
+      <tr><td>Saturday</td><td>Open 24 Hours</td></tr>
+      <tr><td>Sunday</td><td>Open 24 Hours</td></tr>
+    </table>
+    <p class="hours-note">Available 24/7 including bank holidays. Hours may vary — call ahead to confirm availability.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-label">Get In Touch</div>
+    <h2>Request a Free Quote</h2>
+    <p class="section-intro">Get in touch today — we'll get back to you fast. No call centres, straight through to the team.</p>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-label">📞 Phone</div>
+        <div class="contact-card-value">07713 561421</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-label">💬 WhatsApp</div>
+        <div class="contact-card-value">07713 561421</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-label">📍 Area Covered</div>
+        <div class="contact-card-value">Wigan &amp; Surrounding Areas</div>
+      </div>
+    </div>
+
+    <div class="contact-btns">
+      <a href="tel:07713561421" class="btn btn-primary">📞 Call Now</a>
+      <a href="https://wa.me/447713561421" class="btn btn-whatsapp">💬 WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Plumbers Northwest · Wigan &amp; Surrounding Areas · All rights reserved</p>
+  </footer>
+
+</body>
+</html>
